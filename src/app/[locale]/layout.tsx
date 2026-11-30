@@ -1,10 +1,14 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import { isValidLocale, locales, type Locale } from '@/data/copy';
+import { LANDING_IDS, findLandingId, getLandingSlug } from '@/data/landings';
 import { SmoothScrollProvider } from '@/components/ui/SmoothScrollProvider';
 
 export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
+  return [
+    ...locales.map((locale) => ({ locale })),
+    ...LANDING_IDS.map((id) => ({ locale: getLandingSlug(id, 'es') })),
+  ];
 }
 
 export default async function LocaleLayout({
@@ -15,12 +19,13 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  const isSpanishLanding = Boolean(findLandingId('es', locale));
 
-  if (!isValidLocale(locale)) {
+  if (!isValidLocale(locale) && !isSpanishLanding) {
     notFound();
   }
 
-  const validLocale: Locale = locale;
+  const validLocale: Locale = isValidLocale(locale) ? locale : 'es';
 
   return (
     <SmoothScrollProvider>
