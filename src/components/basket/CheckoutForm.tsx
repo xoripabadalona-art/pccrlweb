@@ -338,15 +338,25 @@ export function CheckoutForm({ locale, enrichedItems }: CheckoutFormProps) {
       </div>
 
       {/* Live Preview of the generated plain-text message */}
-      <details className="rounded-xl border border-[#1A1512]/15 bg-[#FAF5ED] px-3.5 py-2 text-xs text-[#1A1512]">
-        <summary className="cursor-pointer font-semibold">
+      <details
+        onToggle={(e) => {
+          const el = e.currentTarget;
+          if (el.open) {
+            window.setTimeout(() => {
+              el.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            }, 60);
+          }
+        }}
+        className="mb-4 rounded-xl border border-[#1A1512]/15 bg-[#FAF5ED] px-3.5 py-2.5 text-xs text-[#1A1512]"
+      >
+        <summary className="cursor-pointer font-semibold select-none">
           {locale === 'ca'
             ? 'Vista prèvia del missatge de WhatsApp'
             : 'Vista previa del mensaje de WhatsApp'}
         </summary>
         <pre
           data-testid="whatsapp-message-preview"
-          className="mt-2 whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-[#1A1512]"
+          className="mt-2.5 overflow-x-auto whitespace-pre-wrap rounded-lg bg-[#F4EBDD] p-3 font-mono text-[11px] leading-relaxed text-[#1A1512]"
         >
           {previewOrder.message}
         </pre>

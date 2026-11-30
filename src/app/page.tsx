@@ -15,17 +15,17 @@ export const metadata: Metadata = {
   title: copyEs.seo.homeTitle,
   description: copyEs.seo.homeDescription,
   alternates: {
-    canonical: `${siteUrl}/es`,
+    canonical: siteUrl,
     languages: {
-      'es-ES': `${siteUrl}/es`,
+      'es-ES': siteUrl,
       'ca-ES': `${siteUrl}/ca`,
-      'x-default': `${siteUrl}/es`,
+      'x-default': siteUrl,
     },
   },
   openGraph: {
     title: copyEs.seo.homeTitle,
     description: copyEs.seo.homeDescription,
-    url: `${siteUrl}/es`,
+    url: siteUrl,
     siteName: site.name,
     locale: 'es_ES',
     type: 'website',

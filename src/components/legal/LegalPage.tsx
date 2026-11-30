@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getCopy, isValidLocale, locales, type Locale } from '@/data/copy';
+import { getCopy, isValidLocale, localePath, localeUrl, locales, type Locale } from '@/data/copy';
 import { site } from '@/data/site';
 import {
   LEGAL_DOC_IDS,
@@ -38,10 +38,10 @@ export async function buildLegalMetadata(
     // Useful to visitors, not as a search result
     robots: { index: false, follow: true },
     alternates: {
-      canonical: `${siteUrl}/${locale}/${id}`,
+      canonical: localeUrl(siteUrl, locale, `/${id}`),
       languages: {
-        'es-ES': `${siteUrl}/es/${id}`,
-        'ca-ES': `${siteUrl}/ca/${id}`,
+        'es-ES': localeUrl(siteUrl, 'es', `/${id}`),
+        'ca-ES': localeUrl(siteUrl, 'ca', `/${id}`),
       },
     },
   };
@@ -66,7 +66,7 @@ export async function LegalPageView({
       <Navbar
         locale={locale}
         currentPath="carta"
-        alternateHref={`/${locale === 'es' ? 'ca' : 'es'}/${id}`}
+        alternateHref={localePath(locale === 'es' ? 'ca' : 'es', `/${id}`)}
       />
 
       <main id="main-content" className="flex-1 bg-[#F4EBDD] pt-24 text-[#1A1512]">
@@ -75,7 +75,7 @@ export async function LegalPageView({
             aria-label="Breadcrumb"
             className="mb-4 flex items-center gap-2 text-xs font-semibold text-[#574B42]"
           >
-            <Link href={`/${locale}`} className="underline hover:text-[#A8241B]">
+            <Link href={localePath(locale)} className="underline hover:text-[#A8241B]">
               {site.name}
             </Link>
             <span aria-hidden="true">/</span>
@@ -137,7 +137,7 @@ export async function LegalPageView({
             {others.map((other) => (
               <Link
                 key={other.id}
-                href={`/${locale}/${other.id}`}
+                href={localePath(locale, `/${other.id}`)}
                 className="font-semibold text-[#A8241B] underline underline-offset-4 hover:text-[#1A1512]"
               >
                 {other.title}

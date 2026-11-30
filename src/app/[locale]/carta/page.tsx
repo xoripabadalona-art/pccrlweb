@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getCopy, isValidLocale, locales, type Locale } from '@/data/copy';
+import { getCopy, isValidLocale, localePath, localeUrl, locales, type Locale } from '@/data/copy';
 import { site } from '@/data/site';
 import { Navbar } from '@/components/ui/Navbar';
 import { Menu } from '@/components/sections/Menu';
@@ -39,17 +39,17 @@ export async function generateMetadata({
     title: copy.seo.cartaTitle,
     description: copy.seo.cartaDescription,
     alternates: {
-      canonical: `${siteUrl}/${locale}/carta`,
+      canonical: localeUrl(siteUrl, locale, '/carta'),
       languages: {
-        'es-ES': `${siteUrl}/es/carta`,
-        'ca-ES': `${siteUrl}/ca/carta`,
-        'x-default': `${siteUrl}/es/carta`,
+        'es-ES': localeUrl(siteUrl, 'es', '/carta'),
+        'ca-ES': localeUrl(siteUrl, 'ca', '/carta'),
+        'x-default': localeUrl(siteUrl, 'es', '/carta'),
       },
     },
     openGraph: {
       title: copy.seo.cartaTitle,
       description: copy.seo.cartaDescription,
-      url: `${siteUrl}/${locale}/carta`,
+      url: localeUrl(siteUrl, locale, '/carta'),
       siteName: site.name,
       locale: locale === 'ca' ? 'ca_ES' : 'es_ES',
       type: 'website',
@@ -83,8 +83,8 @@ export default async function CartaPage({
   const restaurantJsonLd = buildRestaurantJsonLd(locale);
   const menuJsonLd = buildMenuJsonLd(locale);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
-    { name: site.name, url: `${siteUrl}/${locale}` },
-    { name: copy.nav.fullMenuPage, url: `${siteUrl}/${locale}/carta` },
+    { name: site.name, url: localeUrl(siteUrl, locale) },
+    { name: copy.nav.fullMenuPage, url: localeUrl(siteUrl, locale, '/carta') },
   ]);
 
   return (
@@ -102,7 +102,7 @@ export default async function CartaPage({
             aria-label="Breadcrumb"
             className="mb-4 flex items-center gap-2 text-xs font-semibold text-[#574B42]"
           >
-            <Link href={`/${locale}`} className="underline hover:text-[#C8372D]">
+            <Link href={localePath(locale)} className="underline hover:text-[#C8372D]">
               {site.name}
             </Link>
             <span aria-hidden="true">/</span>

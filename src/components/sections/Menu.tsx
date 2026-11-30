@@ -12,7 +12,7 @@ import {
   type MenuCategoryId,
   type MenuItem,
 } from '@/data/menu';
-import { getCopy, type Locale } from '@/data/copy';
+import { getCopy, localePath, type Locale } from '@/data/copy';
 import { formatCents } from '@/lib/format';
 import { useBasketStore } from '@/store/basket';
 import { Badge } from '@/components/ui/Badge';
@@ -358,7 +358,7 @@ export function Menu({ locale, showFullPageLink = true }: MenuSectionProps) {
           {showFullPageLink && (
             <div className="mt-4">
               <Link
-                href={`/${locale}/carta`}
+                href={localePath(locale, '/carta')}
                 className="inline-flex items-center gap-1.5 text-sm font-bold text-[#A8241B] underline underline-offset-4 hover:text-[#1A1512]"
               >
                 {copy.menuSection.viewFullPageLink} →

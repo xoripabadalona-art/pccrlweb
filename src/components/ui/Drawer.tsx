@@ -96,9 +96,10 @@ export function Drawer({
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="relative z-10 flex max-h-[90vh] w-full flex-col rounded-t-3xl bg-[#F4EBDD] text-[#1A1512] shadow-2xl md:h-full md:max-h-screen md:max-w-lg md:rounded-l-3xl md:rounded-tr-none"
+        data-lenis-prevent
+        className="relative z-10 flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-3xl bg-[#F4EBDD] text-[#1A1512] shadow-2xl md:h-dvh md:max-h-dvh md:max-w-lg md:rounded-l-3xl md:rounded-tr-none"
       >
-        <div className="flex items-center justify-between border-b border-[#1A1512]/12 px-6 py-4">
+        <div className="shrink-0 flex items-center justify-between border-b border-[#1A1512]/12 px-6 py-4">
           <h2
             id="drawer-title"
             className="font-serif-heading text-xl font-bold text-[#1A1512]"
@@ -128,7 +129,12 @@ export function Drawer({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        <div
+          data-lenis-prevent
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-5 pb-12 [-webkit-overflow-scrolling:touch]"
+        >
+          {children}
+        </div>
       </div>
     </div>
   );

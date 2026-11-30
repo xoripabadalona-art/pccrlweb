@@ -253,7 +253,7 @@ export const copyEs: LocaleCopy = {
   storySection: {
     eyebrow: 'Quiénes somos',
     heading: 'Un rincón de barrio cerca del mar en Badalona',
-    lead: 'Gustavo te recibe frente al horno en Carrer de Mar, 127 con una propuesta honesta: buena masa, buen producto y trato cercano.',
+    lead: 'Te recibimos frente al horno en Carrer de Mar, 127 con una propuesta honesta: buena masa, buen producto y trato cercano.',
     bullets: [
       'Masa artesanal con 48 horas de fermentación lenta, estirada y horneada al momento.',
       'Pizzetas individuales desde 3 € (promo paga 5 y llévate 6), 15 variedades de pizza grande (9,50 € – 13,00 €) y pack degustación familiar.',

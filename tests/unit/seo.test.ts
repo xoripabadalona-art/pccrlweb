@@ -37,7 +37,7 @@ describe('SEO & Structured Data (Section 8)', () => {
     ).toBe(site.addressStructured.streetAddress);
     expect(jsonLd.servesCuisine).toEqual(['Pizza', 'Italian']);
     expect(jsonLd.acceptsReservations).toBe(false);
-    expect(jsonLd.hasMenu).toContain('/es/carta');
+    expect(jsonLd.hasMenu).toContain('/carta');
 
     // Hard Rule #2 & Section 8: never include self-served aggregateRating or Review markup
     expect(jsonLd).not.toHaveProperty('aggregateRating');

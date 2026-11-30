@@ -159,9 +159,9 @@ export const site: SiteConfig = {
     todo: '',
   },
   founder: {
-    name: 'Gustavo',
+    name: 'Equipo La Piccerella',
     photo: '/images/real/founder-gustavo.webp',
-    todo: 'TODO: confirm founder bio quote and exact opening year with Gustavo',
+    todo: 'TODO: confirm founder bio quote and exact opening year',
   },
   legal: {
     ownerName: 'TODO AL PASO S.L.',

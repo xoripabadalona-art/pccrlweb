@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { getHomeHighlights, menuCategories, menuItems } from '@/data/menu';
-import type { Locale } from '@/data/copy';
+import { localePath, type Locale } from '@/data/copy';
 import { getLanding, getLandingPath } from '@/data/landings';
 import { MenuItemCard, StickerLoyaltyBanner } from './Menu';
 
@@ -64,7 +64,7 @@ export function MenuHighlights({ locale }: MenuHighlightsProps) {
               return (
                 <li key={category.id}>
                   <Link
-                    href={`/${locale}/carta#categoria-${category.id}`}
+                    href={`${localePath(locale, '/carta')}#categoria-${category.id}`}
                     className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#E5D7C3] px-5 py-2 text-sm font-bold text-[#1A1512] transition-colors hover:bg-[#D5C3AA]"
                   >
                     {category.label[locale]}
@@ -77,7 +77,7 @@ export function MenuHighlights({ locale }: MenuHighlightsProps) {
             })}
           </ul>
           <Link
-            href={`/${locale}/carta`}
+            href={localePath(locale, '/carta')}
             data-testid="home-full-menu-link"
             className="btn-pill mt-6 inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#14110F] px-9 py-3 text-base font-extrabold text-[#F9F4EC] transition-transform hover:scale-[1.03] hover:bg-[#2C221B]"
           >

@@ -8,7 +8,7 @@ import {
   type MenuItem,
 } from '@/data/menu';
 import { faqItems } from '@/data/faq';
-import type { Locale } from '@/data/copy';
+import { localeUrl, type Locale } from '@/data/copy';
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://lapiccerella.es').replace(
   /\/$/,
@@ -59,7 +59,7 @@ export function buildRestaurantJsonLd(locale: Locale) {
     additionalType: 'http://www.productontology.org/id/Pizzeria',
     name: site.name,
     description: site.tagline[locale],
-    url: `${siteUrl}/${locale}`,
+    url: localeUrl(siteUrl, locale),
     telephone: site.phone,
     priceRange: site.priceRange,
     servesCuisine: ['Pizza', 'Italian'],
@@ -76,7 +76,7 @@ export function buildRestaurantJsonLd(locale: Locale) {
     logo: `${siteUrl}${site.logoPng}`,
     sameAs,
     hasMap: getGoogleMapsUrl(),
-    hasMenu: `${siteUrl}/${locale}/carta`,
+    hasMenu: localeUrl(siteUrl, locale, '/carta'),
     areaServed: [
       {
         '@type': 'City',
@@ -105,7 +105,7 @@ export function buildRestaurantJsonLd(locale: Locale) {
       '@type': 'OrderAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: `${siteUrl}/${locale}/carta`,
+        urlTemplate: localeUrl(siteUrl, locale, '/carta'),
         inLanguage: locale === 'ca' ? 'ca-ES' : 'es-ES',
         actionPlatform: [
           'https://schema.org/DesktopWebPlatform',
@@ -128,15 +128,16 @@ export function buildRestaurantJsonLd(locale: Locale) {
 }
 
 export function buildMenuJsonLd(locale: Locale) {
+  const cartaUrl = localeUrl(siteUrl, locale, '/carta');
   return {
     '@context': 'https://schema.org',
     '@type': 'Menu',
-    '@id': `${siteUrl}/${locale}/carta#menu`,
+    '@id': `${cartaUrl}#menu`,
     name:
       locale === 'ca'
         ? `Carta de ${site.name}`
         : `Carta de ${site.name}`,
-    url: `${siteUrl}/${locale}/carta`,
+    url: cartaUrl,
     inLanguage: locale === 'ca' ? 'ca-ES' : 'es-ES',
     hasMenuSection: menuCategories.map((category) => {
       const items = menuItems.filter((item) => item.category === category.id);
@@ -146,7 +147,7 @@ export function buildMenuJsonLd(locale: Locale) {
         description: category.description[locale],
         hasMenuItem: items.map((item) => ({
           '@type': 'MenuItem',
-          '@id': `${siteUrl}/${locale}/carta#menu-item-${item.id}`,
+          '@id': `${cartaUrl}#menu-item-${item.id}`,
           name: item.name[locale],
           description: item.ingredients[locale],
           image: menuItemImage(item),
@@ -238,8 +239,8 @@ export function buildVideoListJsonLd(locale: Locale) {
         ? 'Pizzetes artesanals a Badalona des de 3 € (Promo 5+1) — La Piccerella Carrer de Mar'
         : 'Pizzetas artesanales en Badalona desde 3 € (Promo 5+1) — La Piccerella Carrer de Mar',
       description: isCa
-        ? 'En Gustavo prepara i enforna al moment les pizzetes individuals de 16 cm amb massa fermentada 48 hores a La Piccerella (Carrer de Mar, 127, Badalona).'
-        : 'Gustavo prepara y hornea al momento las pizzetas individuales de 16 cm con masa fermentada 48 horas en La Piccerella (Carrer de Mar, 127, Badalona).',
+        ? 'Elaborem i enfornem al moment les pizzetes individuals de 16 cm amb massa fermentada 48 hores a La Piccerella (Carrer de Mar, 127, Badalona).'
+        : 'Preparamos y horneamos al momento las pizzetas individuales de 16 cm con masa fermentada 48 horas en La Piccerella (Carrer de Mar, 127, Badalona).',
       thumbnailUrl: `${siteUrl}/videos/pizzetas-gustavo-poster.webp`,
       contentUrl: `${siteUrl}/videos/pizzetas-gustavo.mp4`,
       duration: 'PT12S',

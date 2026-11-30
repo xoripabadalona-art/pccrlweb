@@ -69,7 +69,7 @@ export function getLandingSlug(id: LandingId, locale: Locale) {
 }
 
 export function getLandingPath(id: LandingId, locale: Locale) {
-  return `/${locale}/${SLUGS[id][locale]}`;
+  return locale === 'ca' ? `/ca/${SLUGS[id].ca}` : `/${SLUGS[id].es}`;
 }
 
 export function findLandingId(locale: Locale, slug: string): LandingId | undefined {
@@ -493,7 +493,7 @@ function mayoreo(locale: Locale): LandingContent {
           ],
         },
         {
-          heading: 'Tarifes especials per volum (Mayoreo) amb en Gustavo',
+          heading: 'Tarifes especials per volum (Mayoreo)',
           paragraphs: [
             `Per a comandes petites ja comptes amb la promo Paga’n 5 i emporta-te’n 6 en pizzetes (des de ${euros(sliceFrom)}) i el Pack Familiar de 3 Pizzes Grans per ${euros(packPrice)}.`,
             'Per a comandes grans d’esdeveniments, festes infantils, clubs esportius, escoles o oficines, preparem un preu especial per volum ajustat a la quantitat que necessitis.',
@@ -504,7 +504,7 @@ function mayoreo(locale: Locale): LandingContent {
           ordered: true,
           list: [
             `Escriu-nos per WhatsApp o truca’ns al ${site.phone} indicant la data de la festa i el nombre aproximat de persones.`,
-            'En Gustavo t’assessorarà sobre la combinació ideal de pizzetes i pizzes grans i et tancarà un pressupost a mida.',
+            'T’assessorarem sobre la combinació ideal de pizzetes i pizzes grans i et tancarem un pressupost a mida.',
             `El dia de l’esdeveniment ho enfornem tot al moment perquè ho recullis calent i puntual al ${street}, Badalona.`,
           ],
         },
@@ -547,7 +547,7 @@ function mayoreo(locale: Locale): LandingContent {
         ],
       },
       {
-        heading: 'Precios especiales por volumen (Mayoreo) con Gustavo',
+        heading: 'Precios especiales por volumen (Mayoreo)',
         paragraphs: [
           `Para reuniones pequeñas ya cuentas con la promo Paga 5 y llévate 6 en pizzetas (desde ${euros(sliceFrom)}) y el Pack Familiar de 3 Pizzas Grandes por ${euros(packPrice)}.`,
           'Para pedidos grandes de mayoreo (cumpleaños, fiestas privadas, colegios, clubes deportivos, rodajes o empresas), acordamos contigo una tarifa especial por volumen según la cantidad.',
@@ -558,7 +558,7 @@ function mayoreo(locale: Locale): LandingContent {
         ordered: true,
         list: [
           `Escríbenos por WhatsApp o llámanos al ${site.phone} indicando la fecha del evento y el número aproximado de personas.`,
-          'Gustavo te ayudará a calcular la combinación ideal de pizzetas y pizzas grandes y te dará un presupuesto cerrado a medida.',
+          'Te ayudaremos a calcular la combinación ideal de pizzetas y pizzas grandes y te daremos un presupuesto cerrado a medida.',
           `El día de la celebración horneamos todo a la hora acordada para que lo recojas recién salido del horno en ${street}, Badalona.`,
         ],
       },

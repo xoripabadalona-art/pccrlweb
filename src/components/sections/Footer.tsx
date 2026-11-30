@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { site } from '@/data/site';
-import { getCopy, type Locale } from '@/data/copy';
+import { getCopy, localePath, type Locale } from '@/data/copy';
 import { LANDING_IDS, getLanding, getLandingPath } from '@/data/landings';
 
 export interface FooterProps {
@@ -10,7 +10,6 @@ export interface FooterProps {
 
 export function Footer({ locale }: FooterProps) {
   const copy = getCopy(locale);
-  const homePrefix = `/${locale}`;
 
   return (
     <footer
@@ -71,17 +70,17 @@ export function Footer({ locale }: FooterProps) {
             </h2>
             <ul className="flex flex-col gap-2.5 text-sm">
               <li>
-                <Link href={`${homePrefix}/carta`} className="hover:text-[#EE6A2B]">
+                <Link href={localePath(locale, '/carta')} className="hover:text-[#EE6A2B]">
                   {locale === 'ca' ? 'La Carta' : 'La Carta'}
                 </Link>
               </li>
               <li>
-                <Link href={`${homePrefix}#ubicacion`} className="hover:text-[#EE6A2B]">
+                <Link href={localePath(locale, '#ubicacion')} className="hover:text-[#EE6A2B]">
                   {copy.nav.location}
                 </Link>
               </li>
               <li>
-                <Link href={`${homePrefix}#faq`} className="hover:text-[#EE6A2B]">
+                <Link href={localePath(locale, '#faq')} className="hover:text-[#EE6A2B]">
                   {copy.faqSection.eyebrow}
                 </Link>
               </li>
@@ -95,7 +94,7 @@ export function Footer({ locale }: FooterProps) {
               <li className="pt-2">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#F9F4EC]/20 px-3 py-1 text-xs">
                   <Link
-                    href="/es"
+                    href="/"
                     className={
                       locale === 'es'
                         ? 'font-bold text-[#EE6A2B]'
@@ -169,7 +168,7 @@ export function Footer({ locale }: FooterProps) {
             <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#CBBBA8]">
               <li>
                 <Link
-                  href={`/${locale}/aviso-legal`}
+                  href={localePath(locale, '/aviso-legal')}
                   className="underline underline-offset-2 hover:text-[#EE6A2B]"
                 >
                   {copy.footer.avisoLegal}
@@ -177,7 +176,7 @@ export function Footer({ locale }: FooterProps) {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/privacidad`}
+                  href={localePath(locale, '/privacidad')}
                   className="underline underline-offset-2 hover:text-[#EE6A2B]"
                 >
                   {copy.footer.privacidad}
@@ -185,7 +184,7 @@ export function Footer({ locale }: FooterProps) {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/cookies`}
+                  href={localePath(locale, '/cookies')}
                   className="underline underline-offset-2 hover:text-[#EE6A2B]"
                 >
                   {copy.footer.cookies}

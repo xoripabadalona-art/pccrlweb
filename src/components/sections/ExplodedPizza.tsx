@@ -698,7 +698,7 @@ export function ExplodedPizza({ locale }: ExplodedPizzaProps) {
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <a
-              href={`/${locale}/carta`}
+              href={locale === 'ca' ? '/ca/carta' : '/carta'}
               className="btn-pill inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#F1B24A] px-8 py-2.5 text-sm font-extrabold text-[#14110F] shadow-[0_8px_24px_rgba(241,178,74,0.35)] transition-transform hover:scale-105 hover:bg-[#F5C065]"
             >
               {copy.heroStory.ctaMenu}

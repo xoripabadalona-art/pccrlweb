@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { isValidLocale, locales, type Locale } from '@/data/copy';
+import { isValidLocale, localePath, localeUrl, locales, type Locale } from '@/data/copy';
 import { site } from '@/data/site';
 import { getMenuItemById, type MenuItem } from '@/data/menu';
 import {
@@ -143,7 +143,7 @@ export async function LandingPageView({ params }: { params: Params }) {
       <JsonLd
         id="jsonld-breadcrumb-landing"
         data={buildBreadcrumbJsonLd(locale, [
-          { name: site.name, url: `${siteUrl}/${locale}` },
+          { name: site.name, url: localeUrl(siteUrl, locale) },
           { name: content.h1, url },
         ])}
       />
@@ -167,7 +167,7 @@ export async function LandingPageView({ params }: { params: Params }) {
               aria-label="Breadcrumb"
               className="mb-5 flex items-center gap-2 text-xs font-semibold text-[#CBBBA8]"
             >
-              <Link href={`/${locale}`} className="underline hover:text-[#F1B24A]">
+              <Link href={localePath(locale)} className="underline hover:text-[#F1B24A]">
                 {site.name}
               </Link>
               <span aria-hidden="true">/</span>
@@ -310,7 +310,7 @@ export async function LandingPageView({ params }: { params: Params }) {
               </h2>
             </div>
             <Link
-              href={`/${locale}/carta`}
+              href={localePath(locale, '/carta')}
               className="text-sm font-extrabold text-[#A8241B] underline underline-offset-4 hover:text-[#1A1512]"
             >
               {t('Ver las 34 opciones en La Carta →', 'Veure les 34 opcions a La Carta →')}
@@ -330,7 +330,7 @@ export async function LandingPageView({ params }: { params: Params }) {
                 {getPizzaNames(locale).map((pizza) => (
                   <li key={pizza.id}>
                     <Link
-                      href={`/${locale}/carta#menu-item-${pizza.id}`}
+                      href={`${localePath(locale, '/carta')}#menu-item-${pizza.id}`}
                       className="inline-flex min-h-[38px] items-center rounded-full bg-[#E5D7C3] px-3.5 py-1 text-xs font-bold text-[#1A1512] hover:bg-[#D5C3AA]"
                     >
                       {pizza.name}

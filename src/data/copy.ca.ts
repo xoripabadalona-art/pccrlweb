@@ -105,7 +105,7 @@ export const copyCa: LocaleCopy = {
   storySection: {
     eyebrow: 'Qui som',
     heading: 'Un racó de barri a prop del mar a Badalona',
-    lead: 'En Gustavo et rep davant del forn al Carrer de Mar, 127 amb una proposta honesta: bona massa, bon producte i tracte proper.',
+    lead: 'Et rebem davant del forn al Carrer de Mar, 127 amb una proposta honesta: bona massa, bon producte i tracte proper.',
     bullets: [
       'Massa artesanal amb 48 hores de fermentació lenta, estirada i enfornada al moment.',
       'Pizzetes individuals des de 3 € (promo paga’n 5 i emporta-te’n 6), 15 varietats de pizza gran (9,50 € – 13,00 €) i pack degustació familiar.',

@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { site } from '@/data/site';
-import { getCopy, type Locale } from '@/data/copy';
+import { getCopy, localePath, type Locale } from '@/data/copy';
 import { getEnrichedBasket, useBasketStore } from '@/store/basket';
 import { Button } from './Button';
 
@@ -105,11 +105,21 @@ export function Navbar({ locale, currentPath = 'home', alternateHref: alternateO
 
   const { totalCount } = mounted ? getEnrichedBasket(items) : { totalCount: 0 };
 
-  const homePrefix = `/${locale}`;
+  const homePrefix = localePath(locale);
+  const cartaHref = localePath(locale, '/carta');
+  const pizzetasHref = localePath(locale, '#pizzetas');
+  const faqHref = localePath(locale, '#faq');
+  const ubicacionHref = localePath(locale, '#ubicacion');
+  const eventosHref =
+    locale === 'ca'
+      ? '/ca/pizzes-esdeveniments-festes-badalona'
+      : '/pizzas-eventos-fiestas-mayoreo-badalona';
   const alternateLocale: Locale = locale === 'es' ? 'ca' : 'es';
   const alternateHref =
     alternateOverride ??
-    (currentPath === 'carta' ? `/${alternateLocale}/carta` : `/${alternateLocale}`);
+    (currentPath === 'carta'
+      ? localePath(alternateLocale, '/carta')
+      : localePath(alternateLocale));
 
   const isLightMode = scrolled && onLightSection && !mobileMenuOpen;
 
@@ -184,35 +194,31 @@ export function Navbar({ locale, currentPath = 'home', alternateHref: alternateO
         {/* Desktop navigation links */}
         <div className="hidden items-center gap-7 lg:flex">
           <Link
-            href={`${homePrefix}/carta`}
+            href={cartaHref}
             className={`text-sm font-semibold transition-colors ${linkHoverClass}`}
           >
             {locale === 'ca' ? 'La Carta' : 'La Carta'}
           </Link>
           <Link
-            href={`${homePrefix}#pizzetas`}
+            href={pizzetasHref}
             className={`text-sm font-semibold transition-colors ${linkHoverClass}`}
           >
             {locale === 'ca' ? 'Pizzetes 3 € (5+1)' : 'Pizzetas 3 € (5+1)'}
           </Link>
           <Link
-            href={
-              locale === 'ca'
-                ? '/ca/pizzes-esdeveniments-festes-badalona'
-                : '/es/pizzas-eventos-fiestas-mayoreo-badalona'
-            }
+            href={eventosHref}
             className={`text-sm font-semibold transition-colors ${linkHoverClass}`}
           >
             {locale === 'ca' ? 'Festes i Esdeveniments' : 'Eventos y Mayoreo'}
           </Link>
           <Link
-            href={`${homePrefix}#faq`}
+            href={faqHref}
             className={`text-sm font-semibold transition-colors ${linkHoverClass}`}
           >
             {copy.nav.howToOrder}
           </Link>
           <Link
-            href={`${homePrefix}#ubicacion`}
+            href={ubicacionHref}
             className={`text-sm font-semibold transition-colors ${linkHoverClass}`}
           >
             {copy.nav.location}
@@ -346,7 +352,7 @@ export function Navbar({ locale, currentPath = 'home', alternateHref: alternateO
               className="inline-flex items-center rounded-full border border-[#F9F4EC]/15 bg-[#14110F] p-1"
             >
               <Link
-                href={locale === 'es' ? (currentPath === 'carta' ? '/es/carta' : '/es') : alternateHref}
+                href={locale === 'es' ? (currentPath === 'carta' ? '/carta' : '/') : alternateHref}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`rounded-full px-3 py-1 text-xs font-extrabold tracking-wider uppercase transition-colors ${
                   locale === 'es'
@@ -374,7 +380,7 @@ export function Navbar({ locale, currentPath = 'home', alternateHref: alternateO
           <ul className="flex flex-col gap-2">
             <li>
               <Link
-                href={`${homePrefix}/carta`}
+                href={cartaHref}
                 onClick={() => setMobileMenuOpen(false)}
                 className="group flex items-center justify-between gap-3 rounded-2xl border border-[#F1B24A]/35 bg-[linear-gradient(135deg,rgba(241,178,74,0.16)_0%,rgba(28,22,18,0.95)_100%)] px-3.5 py-3 transition-all hover:border-[#F1B24A]/65 active:scale-[0.99]"
               >
@@ -410,7 +416,7 @@ export function Navbar({ locale, currentPath = 'home', alternateHref: alternateO
 
             <li>
               <Link
-                href={`${homePrefix}#pizzetas`}
+                href={pizzetasHref}
                 onClick={() => setMobileMenuOpen(false)}
                 className="group flex items-center justify-between gap-3 rounded-2xl border border-[#F9F4EC]/10 bg-[#1C1612]/90 px-3.5 py-3 transition-all hover:border-[#EE6A2B]/50 hover:bg-[#261D17] active:scale-[0.99]"
               >
@@ -443,11 +449,7 @@ export function Navbar({ locale, currentPath = 'home', alternateHref: alternateO
 
             <li>
               <Link
-                href={
-                  locale === 'ca'
-                    ? '/ca/pizzes-esdeveniments-festes-badalona'
-                    : '/es/pizzas-eventos-fiestas-mayoreo-badalona'
-                }
+                href={eventosHref}
                 onClick={() => setMobileMenuOpen(false)}
                 className="group flex items-center justify-between gap-3 rounded-2xl border border-[#F9F4EC]/10 bg-[#1C1612]/90 px-3.5 py-3 transition-all hover:border-[#EE6A2B]/50 hover:bg-[#261D17] active:scale-[0.99]"
               >
@@ -479,7 +481,7 @@ export function Navbar({ locale, currentPath = 'home', alternateHref: alternateO
 
             <li>
               <Link
-                href={`${homePrefix}#faq`}
+                href={faqHref}
                 onClick={() => setMobileMenuOpen(false)}
                 className="group flex items-center justify-between gap-3 rounded-2xl border border-[#F9F4EC]/10 bg-[#1C1612]/90 px-3.5 py-3 transition-all hover:border-[#EE6A2B]/50 hover:bg-[#261D17] active:scale-[0.99]"
               >
@@ -508,7 +510,7 @@ export function Navbar({ locale, currentPath = 'home', alternateHref: alternateO
 
             <li>
               <Link
-                href={`${homePrefix}#ubicacion`}
+                href={ubicacionHref}
                 onClick={() => setMobileMenuOpen(false)}
                 className="group flex items-center justify-between gap-3 rounded-2xl border border-[#F9F4EC]/10 bg-[#1C1612]/90 px-3.5 py-3 transition-all hover:border-[#EE6A2B]/50 hover:bg-[#261D17] active:scale-[0.99]"
               >

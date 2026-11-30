@@ -27,8 +27,8 @@ export function Story({ locale }: StoryProps) {
                 mp4="/videos/gustavo-ventana.mp4"
                 label={
                   locale === 'ca'
-                    ? `Vídeo: en ${site.founder.name} saluda des de la finestra de ${site.name} i serveix unes pizzetes`
-                    : `Vídeo: ${site.founder.name} saluda desde la ventana de ${site.name} y sirve unas pizzetas`
+                    ? `Vídeo: el nostre equip saluda des de la finestra de ${site.name} i serveix unes pizzetes`
+                    : `Vídeo: nuestro equipo saluda desde la ventana de ${site.name} y sirve unas pizzetas`
                 }
                 playLabel={locale === 'ca' ? 'Reproduir el vídeo' : 'Reproducir el vídeo'}
                 pauseLabel="Pausar el vídeo"
@@ -36,7 +36,7 @@ export function Story({ locale }: StoryProps) {
               />
               <div className="bg-gradient-to-t from-[#14110F] via-[#14110F]/85 to-transparent p-5">
                 <p className="font-serif-heading text-lg font-bold text-[#F9F4EC]">
-                  {site.founder.name}
+                  {locale === 'ca' ? 'El nostre obrador' : 'Nuestro obrador'}
                 </p>
                 <p className="text-xs text-[#CBBBA8]">
                   {site.name} · {site.addressStructured.streetAddress},{' '}

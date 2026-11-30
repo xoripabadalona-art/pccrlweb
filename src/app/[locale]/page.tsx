@@ -1,6 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { getCopy, isValidLocale, locales, type Locale } from '@/data/copy';
+import { getCopy, isValidLocale, localeUrl, locales, type Locale } from '@/data/copy';
+import { LANDING_IDS, findLandingId, getLandingSlug } from '@/data/landings';
+import { LandingPageView, buildLandingMetadata } from '@/components/sections/LandingPage';
 import { site } from '@/data/site';
 import { Navbar } from '@/components/ui/Navbar';
 import { ScrollProgressDots } from '@/components/ui/ScrollProgressDots';
@@ -30,7 +32,10 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://lapiccerella.es').
 );
 
 export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
+  return [
+    ...locales.map((locale) => ({ locale })),
+    ...LANDING_IDS.map((id) => ({ locale: getLandingSlug(id, 'es') })),
+  ];
 }
 
 export async function generateMetadata({
@@ -39,6 +44,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale: rawLocale } = await params;
+  if (findLandingId('es', rawLocale)) {
+    return buildLandingMetadata(Promise.resolve({ locale: 'es', landing: rawLocale }));
+  }
   const locale: Locale = isValidLocale(rawLocale) ? rawLocale : 'es';
   const copy = getCopy(locale);
 
@@ -46,17 +54,17 @@ export async function generateMetadata({
     title: copy.seo.homeTitle,
     description: copy.seo.homeDescription,
     alternates: {
-      canonical: `${siteUrl}/${locale}`,
+      canonical: localeUrl(siteUrl, locale),
       languages: {
-        'es-ES': `${siteUrl}/es`,
-        'ca-ES': `${siteUrl}/ca`,
-        'x-default': `${siteUrl}/es`,
+        'es-ES': localeUrl(siteUrl, 'es'),
+        'ca-ES': localeUrl(siteUrl, 'ca'),
+        'x-default': localeUrl(siteUrl, 'es'),
       },
     },
     openGraph: {
       title: copy.seo.homeTitle,
       description: copy.seo.homeDescription,
-      url: `${siteUrl}/${locale}`,
+      url: localeUrl(siteUrl, locale),
       siteName: site.name,
       locale: locale === 'ca' ? 'ca_ES' : 'es_ES',
       type: 'website',
@@ -84,6 +92,9 @@ export default async function LocaleHomePage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
+  if (findLandingId('es', rawLocale)) {
+    return <LandingPageView params={Promise.resolve({ locale: 'es', landing: rawLocale })} />;
+  }
   const locale: Locale = isValidLocale(rawLocale) ? rawLocale : 'es';
 
   const restaurantJsonLd = buildRestaurantJsonLd(locale);

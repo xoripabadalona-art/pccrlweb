@@ -129,8 +129,8 @@ export function Pizzetas({ locale }: PizzetasProps) {
     webm: '/videos/pizzetas-gustavo.webm',
     mp4: '/videos/pizzetas-gustavo.mp4',
     label: ca
-      ? 'Vídeo: en Gustavo prepara les pizzetes, les enforna i en tasta una a La Piccerella'
-      : 'Vídeo: Gustavo prepara las pizzetas, las hornea y prueba una en La Piccerella',
+      ? 'Vídeo: preparació i enfornat de les pizzetes artesanals a La Piccerella'
+      : 'Vídeo: preparación y horneado de las pizzetas artesanales en La Piccerella',
     playLabel: ca ? 'Reproduir el vídeo' : 'Reproducir el vídeo',
     pauseLabel: ca ? 'Pausar el vídeo' : 'Pausar el vídeo',
     fit: 'object-[62%_40%]',
@@ -212,7 +212,7 @@ export function Pizzetas({ locale }: PizzetasProps) {
                 <PromoMeter locale={locale} promo={promo} tone="dark" />
               ) : (
                 <Link
-                  href={`/${locale}/carta#categoria-pizzetas`}
+                  href={`${locale === 'ca' ? '/ca/carta' : '/carta'}#categoria-pizzetas`}
                   className="text-sm font-bold text-[#FBE9DD] underline underline-offset-4 hover:text-[#F1B24A]"
                 >
                   {ca

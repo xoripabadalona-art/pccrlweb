@@ -14,15 +14,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: `${siteUrl}/es`,
+      url: siteUrl,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 1.0,
       alternates: {
         languages: {
-          'es-ES': `${siteUrl}/es`,
+          'es-ES': siteUrl,
           'ca-ES': `${siteUrl}/ca`,
-          'x-default': `${siteUrl}/es`,
+          'x-default': siteUrl,
         },
       },
     },
@@ -33,22 +33,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: {
         languages: {
-          'es-ES': `${siteUrl}/es`,
+          'es-ES': siteUrl,
           'ca-ES': `${siteUrl}/ca`,
-          'x-default': `${siteUrl}/es`,
+          'x-default': siteUrl,
         },
       },
     },
     {
-      url: `${siteUrl}/es/carta`,
+      url: `${siteUrl}/carta`,
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.9,
       alternates: {
         languages: {
-          'es-ES': `${siteUrl}/es/carta`,
+          'es-ES': `${siteUrl}/carta`,
           'ca-ES': `${siteUrl}/ca/carta`,
-          'x-default': `${siteUrl}/es/carta`,
+          'x-default': `${siteUrl}/carta`,
         },
       },
     },
@@ -59,9 +59,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
       alternates: {
         languages: {
-          'es-ES': `${siteUrl}/es/carta`,
+          'es-ES': `${siteUrl}/carta`,
           'ca-ES': `${siteUrl}/ca/carta`,
-          'x-default': `${siteUrl}/es/carta`,
+          'x-default': `${siteUrl}/carta`,
         },
       },
     },
