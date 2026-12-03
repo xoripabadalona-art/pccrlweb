@@ -5,10 +5,10 @@ export const copyCa: LocaleCopy = {
   seo: {
     homeTitle: 'Pizzeria a Badalona · Pizza per emportar | La Piccerella',
     homeDescription:
-      'Pizza a Badalona acabada de fer al Carrer de Mar, 127. Pizzetes des de 3 € (Promo 5+1), Pizzes Grans (5 Stickers = 1 Gratis) i Pack 3 Pizzes Grans 34,99 €.',
+      '★ 5,0 a Google (+850 ressenyes). Pizza a Badalona (Carrer de Mar, 127): pizzetes des de 3 € (Promo 5+1), 5 Stickers = 1 Gratis i Pack 3 Pizzes 34,99 €.',
     cartaTitle: 'La Carta: Pizzes, Pizzetes 3€ i Preus | La Piccerella',
     cartaDescription:
-      'Carta de La Piccerella a Badalona (Carrer de Mar, 127): 15 pizzes grans (5 Stickers = 1 Gratis), pizzetes des de 3 € (Promo 5+1) i Pack 3 Pizzes Grans 34,99 €.',
+      '★ 5,0 a Google (+850 ressenyes). Carta de La Piccerella a Badalona: 15 pizzes grans (5 Stickers = 1 Gratis), pizzetes des de 3 € (5+1) i Pack 34,99 €.',
   },
   nav: {
     menu: 'Carta',

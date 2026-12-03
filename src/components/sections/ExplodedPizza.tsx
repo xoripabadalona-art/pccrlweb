@@ -679,14 +679,28 @@ export function ExplodedPizza({ locale }: ExplodedPizzaProps) {
           ref={introRef}
           className="absolute inset-x-0 top-[calc(68px+3.5svh)] z-30 mx-auto max-w-2xl px-5 text-center"
         >
-          <a
-            href="#pizzetas"
-            data-testid="hero-pizzeta-promo"
-            className="mb-3 inline-flex min-h-[32px] items-center gap-2 rounded-full border border-[#F1B24A]/50 bg-[#F1B24A]/12 px-3.5 py-1 text-xs font-bold text-[#F1B24A] transition-colors hover:bg-[#F1B24A]/22 sm:text-[13px]"
-          >
-            <span>{promoChip}</span>
-            <span aria-hidden="true">→</span>
-          </a>
+          <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
+            <a
+              href="#pizzetas"
+              data-testid="hero-pizzeta-promo"
+              className="inline-flex min-h-[32px] items-center gap-2 rounded-full border border-[#F1B24A]/50 bg-[#F1B24A]/12 px-3.5 py-1 text-xs font-bold text-[#F1B24A] transition-colors hover:bg-[#F1B24A]/22 sm:text-[13px]"
+            >
+              <span>{promoChip}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="#opiniones"
+              data-testid="hero-google-rating"
+              className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-[#F9F4EC]/25 bg-[#14110F]/60 px-3 py-1 text-xs font-bold text-[#F9F4EC] backdrop-blur-xs transition-colors hover:border-[#F1B24A] hover:text-[#F1B24A] sm:text-[13px]"
+            >
+              <span className="text-[#F1B24A]" aria-hidden="true">
+                ★
+              </span>
+              <span>
+                {locale === 'ca' ? '5,0 · 859 ressenyes a Google' : '5,0 · 859 reseñas en Google'}
+              </span>
+            </a>
+          </div>
           <h1
             id="exploded-pizza-heading"
             className="font-serif-heading text-[1.75rem] leading-[1.1] font-extrabold tracking-tight text-balance text-[#F9F4EC] sm:text-4xl md:text-[2.9rem]"

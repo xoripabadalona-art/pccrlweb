@@ -206,6 +206,7 @@ export function buildItemListJsonLd(locale: Locale, pageUrl: string, itemIds: st
   const items = itemIds
     .map((id) => menuItems.find((item) => item.id === id))
     .filter((item): item is MenuItem => Boolean(item));
+  const cartaUrl = localeUrl(siteUrl, locale, '/carta');
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -215,7 +216,7 @@ export function buildItemListJsonLd(locale: Locale, pageUrl: string, itemIds: st
       position: idx + 1,
       item: {
         '@type': 'MenuItem',
-        '@id': `${siteUrl}/${locale}/carta#menu-item-${item.id}`,
+        '@id': `${cartaUrl}#menu-item-${item.id}`,
         name: item.name[locale],
         description: item.ingredients[locale],
         image: menuItemImage(item),

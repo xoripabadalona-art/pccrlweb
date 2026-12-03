@@ -98,6 +98,14 @@ export async function LandingPageView({ params }: { params: Params }) {
     .filter((item): item is MenuItem => Boolean(item));
   const t = (es: string, ca: string) => (locale === 'ca' ? ca : es);
 
+  const isMayoreo = id === 'mayoreo';
+  const heroImage =
+    id === 'pizzetas'
+      ? '/images/pizzas-3d/pizzeta-pepperoni-v2.webp'
+      : id === 'para-llevar' || id === 'centro-playa'
+        ? '/images/pizzas-3d/pizza-pepperoni-v2.webp'
+        : '/images/menu/pack-3-pizzas.webp';
+
   const eventCards = [
     {
       icon: '🎂',
@@ -204,10 +212,14 @@ export async function LandingPageView({ params }: { params: Params }) {
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <a
-                    href="#calculadora-evento"
+                    href={isMayoreo ? '#calculadora-evento' : '#productos'}
                     className="btn-pill inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#EE6A2B] px-7 py-3 text-sm font-extrabold text-[#14110F] shadow-[0_12px_28px_rgba(238,106,43,0.35)] transition-transform hover:scale-105 hover:bg-[#F37D44] md:text-base"
                   >
-                    <span>⚡ {t('Calcular mi evento en 30 s', 'Calcular el meu esdeveniment en 30 s')}</span>
+                    <span>
+                      {isMayoreo
+                        ? `⚡ ${t('Calcular mi evento en 30 s', 'Calcular el meu esdeveniment en 30 s')}`
+                        : `🍕 ${t('Ver productos y pedir ahora', 'Veure productes i demanar ara')}`}
+                    </span>
                   </a>
                   <a
                     href={`tel:${site.phoneTel}`}
@@ -223,11 +235,8 @@ export async function LandingPageView({ params }: { params: Params }) {
                 <div className="relative mx-auto max-w-md overflow-hidden rounded-[28px] border border-[#F1B24A]/35 bg-[radial-gradient(circle_at_50%_40%,#3B261A_0%,#1A130F_70%)] p-5 shadow-2xl">
                   <div className="relative aspect-[16/10] w-full">
                     <img
-                      src="/images/menu/pack-3-pizzas.webp"
-                      alt={t(
-                        'Pack Degustación de 3 Pizzas Grandes artesanales para eventos en Badalona',
-                        'Pack Degustació de 3 Pizzes Grans artesanals per a esdeveniments a Badalona'
-                      )}
+                      src={heroImage}
+                      alt={content.h1}
                       width={800}
                       height={500}
                       className="h-full w-full scale-105 object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.65)]"
@@ -236,15 +245,15 @@ export async function LandingPageView({ params }: { params: Params }) {
 
                   <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                     <div className="rounded-2xl bg-[#14110F]/90 p-2.5 ring-1 ring-[#F9F4EC]/10">
-                      <p className="font-serif-heading text-lg font-extrabold text-[#F1B24A]">3,00 €</p>
+                      <p className="font-serif-heading text-lg font-extrabold text-[#F1B24A]">5,0 ★</p>
                       <p className="text-[10px] font-bold text-[#CBBBA8] uppercase">
-                        {t('Pizzetas 16 cm', 'Pizzetes 16 cm')}
+                        {t('859 reseñas', '859 ressenyes')}
                       </p>
                     </div>
                     <div className="rounded-2xl bg-[#14110F]/90 p-2.5 ring-1 ring-[#F1B24A]/35">
                       <p className="font-serif-heading text-lg font-extrabold text-[#EE6A2B]">5+1</p>
                       <p className="text-[10px] font-bold text-[#CBBBA8] uppercase">
-                        {t('6ª Gratis', '6a Gratis')}
+                        {t('Pizzetas 3 €', 'Pizzetes 3 €')}
                       </p>
                     </div>
                     <div className="rounded-2xl bg-[#14110F]/90 p-2.5 ring-1 ring-[#F9F4EC]/10">
@@ -258,42 +267,74 @@ export async function LandingPageView({ params }: { params: Params }) {
               </div>
             </div>
 
-            {/* 4 Visual Event Cards Grid */}
-            <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {eventCards.map((card) => (
-                <div
-                  key={card.title}
-                  className="flex flex-col justify-between rounded-[22px] border border-[#F9F4EC]/12 bg-[#1F1813]/90 p-5 shadow-md"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-2xl" aria-hidden="true">
-                        {card.icon}
-                      </span>
-                      <span className="rounded-full bg-[#F1B24A]/15 px-2.5 py-0.5 text-[10px] font-extrabold text-[#F1B24A] uppercase">
-                        {card.tag}
-                      </span>
+            {/* Visual Highlights Grid tailored per landing page (zero duplicate event copy) */}
+            {isMayoreo ? (
+              <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {eventCards.map((card) => (
+                  <div
+                    key={card.title}
+                    className="flex flex-col justify-between rounded-[22px] border border-[#F9F4EC]/12 bg-[#1F1813]/90 p-5 shadow-md"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-2xl" aria-hidden="true">
+                          {card.icon}
+                        </span>
+                        <span className="rounded-full bg-[#F1B24A]/15 px-2.5 py-0.5 text-[10px] font-extrabold text-[#F1B24A] uppercase">
+                          {card.tag}
+                        </span>
+                      </div>
+                      <h2 className="font-serif-heading mt-3 text-lg font-bold text-[#F9F4EC]">
+                        {card.title}
+                      </h2>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#CBBBA8]">
+                        {card.desc}
+                      </p>
                     </div>
-                    <h2 className="font-serif-heading mt-3 text-lg font-bold text-[#F9F4EC]">
-                      {card.title}
-                    </h2>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#CBBBA8]">
-                      {card.desc}
-                    </p>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {content.sections.slice(0, 3).map((section, idx) => (
+                  <div
+                    key={section.heading}
+                    className="flex flex-col justify-between rounded-[22px] border border-[#F9F4EC]/12 bg-[#1F1813]/90 p-5 shadow-md"
+                  >
+                    <div>
+                      <span className="inline-block rounded-full bg-[#F1B24A]/15 px-2.5 py-0.5 text-[10px] font-extrabold text-[#F1B24A] uppercase">
+                        0{idx + 1} · {site.name}
+                      </span>
+                      <h2 className="font-serif-heading mt-3 text-lg font-bold text-[#F9F4EC]">
+                        {section.heading}
+                      </h2>
+                      {section.paragraphs?.[0] && (
+                        <p className="mt-1.5 text-xs leading-relaxed text-[#CBBBA8]">
+                          {section.paragraphs[0]}
+                        </p>
+                      )}
+                      {section.list && (
+                        <ul className="mt-2 space-y-1 text-xs leading-relaxed text-[#CBBBA8]">
+                          {section.list.slice(0, 3).map((entry) => (
+                            <li key={entry}>• {entry}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
-        {/* Interactive Calculator & Direct Order Cards */}
+        {/* Interactive Calculator (Events only) & Direct Order Cards */}
         <section
-          id="calculadora-evento"
+          id={isMayoreo ? 'calculadora-evento' : 'productos'}
           aria-labelledby="landing-items-heading"
           className="mx-auto max-w-7xl scroll-mt-24 px-4 py-12 md:px-8"
         >
-          <EventCalculator locale={locale} />
+          {isMayoreo && <EventCalculator locale={locale} />}
 
           <StickerLoyaltyBanner locale={locale} />
 
@@ -384,7 +425,9 @@ export async function LandingPageView({ params }: { params: Params }) {
 
             <div className="md:col-span-7">
               <h2 className="font-serif-heading mb-4 text-xl font-bold md:text-2xl">
-                {t('Dudas rápidas sobre pedidos para eventos', 'Dubtes ràpids sobre comandes per a esdeveniments')}
+                {isMayoreo
+                  ? t('Dudas rápidas sobre pedidos para eventos', 'Dubtes ràpids sobre comandes per a esdeveniments')
+                  : t('Preguntas frecuentes', 'Preguntes freqüents')}
               </h2>
               <div className="flex flex-col gap-3">
                 {content.faqs.map((faq) => (
