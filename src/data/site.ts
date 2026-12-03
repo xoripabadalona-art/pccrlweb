@@ -112,9 +112,8 @@ export const site: SiteConfig = {
   phone: '+34 652 18 95 05',
   phoneTel: '+34652189505',
   phoneTodo: '',
-  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').trim(),
-  whatsappTodo:
-    'TODO: confirm WhatsApp number (652 18 95 05 is phone-only, not WhatsApp)',
+  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '34652189505').trim(),
+  whatsappTodo: '',
   hours: [
     { day: 'Monday', dayIndex: 1, open: '18:00', close: '22:00' },
     { day: 'Tuesday', dayIndex: 2, open: '18:00', close: '22:00' },
